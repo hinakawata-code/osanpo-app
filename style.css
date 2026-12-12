@@ -55,3 +55,34 @@ html, body { margin: 0; height: 100%; font-family: "Zen Maru Gothic", sans-serif
   box-shadow: 0 6px 0 var(--pink);
   font-size: 44px;
 }
+
+/* ルートを描くときのバー */
+.draw-bar {
+  position: fixed;
+  z-index: 1001;
+  left: 12px;
+  right: 12px;
+  bottom: calc(40px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border: 3px solid var(--purple);
+  border-radius: 24px;
+  color: var(--purple);
+}
+.draw-bar p { width: 100%; margin: 0; text-align: center; }
+.draw-bar button {
+  flex: 1;
+  min-height: 48px;
+  border: 3px solid var(--purple);
+  border-radius: 24px;
+  background: var(--blue);
+  color: var(--purple);
+  font: inherit;
+}
+.draw-bar .done { background: var(--yellow); }
+
+/* hidden が付いた部品は隠す */
+[hidden] { display: none !important; }

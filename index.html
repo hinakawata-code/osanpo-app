@@ -16,6 +16,14 @@
   <button id="menu-button" class="menu-button" aria-label="メニュー">☰</button>
   <button id="add-button" class="add-button" aria-label="記録を追加">＋</button>
 
+  <!-- ルートを描いている間だけ表示するバー -->
+  <div id="draw-bar" class="draw-bar" hidden>
+    <p>地図をタップして道をつなごう</p>
+    <button id="cancel-button">やめる</button>
+    <button id="undo-button">1つ戻す</button>
+    <button id="done-button" class="done">完了</button>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="map.js"></script>
 </body>

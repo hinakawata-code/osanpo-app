@@ -18,6 +18,67 @@ L.control.attribution({ position: "bottomleft" }).addTo(map);
 document.getElementById("menu-button").addEventListener("click", () => {
   alert("お散歩一覧は準備中です");
 });
-document.getElementById("add-button").addEventListener("click", () => {
-  alert("ルートを描く機能は次のステップで作ります");
+// ===== ルートを描く =====
+const addButton = document.getElementById("add-button");
+const drawBar = document.getElementById("draw-bar");
+
+let isDrawing = false; // 描いている最中かどうか
+let points = [];       // タップした場所の一覧
+let line = null;       // いま描いている線
+let dots = L.layerGroup().addTo(map); // タップした点
+
+// points の内容に合わせて、線と点を描き直す
+function redraw() {
+  line.setLatLngs(points);
+  dots.clearLayers();
+  points.forEach((point) => {
+    L.circleMarker(point, {
+      radius: 6,
+      color: "#3d1e5c",
+      fillColor: "#ffd400",
+      fillOpacity: 1,
+    }).addTo(dots);
+  });
+}
+
+// 描くモードを終わる
+function stopDrawing() {
+  isDrawing = false;
+  dots.clearLayers();
+  drawBar.hidden = true;
+  addButton.hidden = false;
+  map.doubleClickZoom.enable();
+}
+
+addButton.addEventListener("click", () => {
+  isDrawing = true;
+  points = [];
+  line = L.polyline([], { color: "#ff3d8b", weight: 8, dashArray: "2 14" }).addTo(map);
+  drawBar.hidden = false;
+  addButton.hidden = true;
+  map.doubleClickZoom.disable(); // 連続タップで拡大しないようにする
+});
+
+map.on("click", (event) => {
+  if (!isDrawing) return;
+  points.push(event.latlng);
+  redraw();
+});
+
+document.getElementById("undo-button").addEventListener("click", () => {
+  points.pop();
+  redraw();
+});
+
+document.getElementById("cancel-button").addEventListener("click", () => {
+  line.remove();
+  stopDrawing();
+});
+
+document.getElementById("done-button").addEventListener("click", () => {
+  if (points.length < 2) {
+    alert("2か所以上タップしてね");
+    return;
+  }
+  stopDrawing(); // 線は地図に残る（保存は次のステップ）
 });
