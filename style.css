@@ -1,0 +1,57 @@
+/* よく使う色。ここを変えると全体の色が変わります */
+:root {
+  --pink: #ff3d8b;
+  --blue: #5fd4f4;
+  --yellow: #ffd400;
+  --purple: #3d1e5c;
+}
+
+html, body { margin: 0; height: 100%; font-family: "Zen Maru Gothic", sans-serif; }
+#map { height: 100%; }
+
+/* 地図の上に重ねる部品（z-indexで地図より手前にする） */
+.title, .menu-button, .add-button {
+  position: fixed;
+  z-index: 1001;
+  border: 3px solid var(--purple);
+  box-shadow: 0 5px 0 var(--purple);
+}
+
+.title {
+  top: calc(16px + env(safe-area-inset-top));
+  left: 14px;
+  margin: 0;
+  padding: 8px 20px;
+  border-radius: 30px;
+  background: var(--pink);
+  color: white;
+  font-size: 24px;
+  text-shadow: 2px 2px 0 var(--purple);
+  transform: rotate(-3deg);
+}
+
+.menu-button, .add-button {
+  border-radius: 50%;
+  color: var(--purple);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.menu-button {
+  top: calc(16px + env(safe-area-inset-top));
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  background: var(--blue);
+  font-size: 26px;
+}
+
+.add-button {
+  right: 18px;
+  bottom: calc(38px + env(safe-area-inset-bottom));
+  width: 82px;
+  height: 82px;
+  background: var(--yellow);
+  box-shadow: 0 6px 0 var(--pink);
+  font-size: 44px;
+}
