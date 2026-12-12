@@ -24,6 +24,21 @@
     <button id="done-button" class="done">完了</button>
   </div>
 
+  <!-- タイトルと日付の入力欄 -->
+  <dialog id="save-dialog" class="save-dialog">
+    <form id="save-form">
+      <h2>お散歩の思い出</h2>
+      <label>タイトル
+        <input id="title-input" maxlength="30" placeholder="谷中のねこ道さんぽ">
+      </label>
+      <label>日付
+        <input id="date-input" type="date" required>
+      </label>
+      <button class="save">保存する</button>
+      <button type="button" id="back-button">もどる</button>
+    </form>
+  </dialog>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="map.js"></script>
 </body>

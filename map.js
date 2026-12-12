@@ -75,17 +75,30 @@ document.getElementById("cancel-button").addEventListener("click", () => {
   stopDrawing();
 });
 
+const saveDialog = document.getElementById("save-dialog");
+const titleInput = document.getElementById("title-input");
+const dateInput = document.getElementById("date-input");
+
 document.getElementById("done-button").addEventListener("click", () => {
   if (points.length < 2) {
     alert("2か所以上タップしてね");
     return;
   }
 
-  const title = prompt("お散歩のタイトルは？", "お散歩");
-  if (title === null) return; // キャンセルしたら描く画面に戻る
-  const today = new Date().toLocaleDateString("sv-SE"); // 例: 2026-12-12
-  const date = prompt("日付は？", today);
-  if (date === null) return;
+  titleInput.value = "";
+  dateInput.value = new Date().toLocaleDateString("sv-SE"); // 今日の日付
+  saveDialog.showModal(); // 入力欄を開く
+});
+
+document.getElementById("back-button").addEventListener("click", () => {
+  saveDialog.close(); // 描く画面に戻る
+});
+
+document.getElementById("save-form").addEventListener("submit", (event) => {
+  event.preventDefault(); // ページが再読み込みされないようにする
+  const title = titleInput.value.trim() || "お散歩";
+  const date = dateInput.value;
+  saveDialog.close();
 
   const walk = { id: Date.now(), title: title, date: date, points: points };
   try {
@@ -114,8 +127,12 @@ function showWalk(walk) {
   saved.on("click", (event) => {
     if (isDrawing) return;
     const text = document.createElement("div");
-    text.textContent = walk.title + "（" + walk.date + "）"; // 文字としてそのまま表示
-    L.popup().setLatLng(event.latlng).setContent(text).openOn(map);
+    const name = document.createElement("strong");
+    name.textContent = walk.title; // 文字としてそのまま表示
+    const day = document.createElement("span");
+    day.textContent = walk.date;
+    text.append(name, day);
+    L.popup({ className: "walk-popup" }).setLatLng(event.latlng).setContent(text).openOn(map);
   });
 }
 
