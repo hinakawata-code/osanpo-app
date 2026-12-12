@@ -80,5 +80,48 @@ document.getElementById("done-button").addEventListener("click", () => {
     alert("2か所以上タップしてね");
     return;
   }
-  stopDrawing(); // 線は地図に残る（保存は次のステップ）
+
+  const title = prompt("お散歩のタイトルは？", "お散歩");
+  if (title === null) return; // キャンセルしたら描く画面に戻る
+  const today = new Date().toLocaleDateString("sv-SE"); // 例: 2026-12-12
+  const date = prompt("日付は？", today);
+  if (date === null) return;
+
+  const walk = { id: Date.now(), title: title, date: date, points: points };
+  try {
+    const walks = loadWalks();
+    walks.push(walk);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(walks));
+  } catch (error) {
+    alert("保存できませんでした");
+    return;
+  }
+  line.remove();
+  showWalk(walk); // 保存した線として描き直す
+  stopDrawing();
 });
+
+// ===== 保存と読み込み =====
+const STORAGE_KEY = "osanpo-walks"; // ブラウザに保存するときの名前
+
+function loadWalks() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+}
+
+// 保存したお散歩を線で表示する。タップするとタイトルと日付が出る
+function showWalk(walk) {
+  const saved = L.polyline(walk.points, { color: "#ff3d8b", weight: 8 }).addTo(map);
+  saved.on("click", (event) => {
+    if (isDrawing) return;
+    const text = document.createElement("div");
+    text.textContent = walk.title + "（" + walk.date + "）"; // 文字としてそのまま表示
+    L.popup().setLatLng(event.latlng).setContent(text).openOn(map);
+  });
+}
+
+// アプリを開いたときに、保存したルートを全部表示する
+try {
+  loadWalks().forEach(showWalk);
+} catch (error) {
+  alert("保存データを読み込めませんでした");
+}
