@@ -191,3 +191,7 @@ html, body { margin: 0; height: 100%; font-family: "Zen Maru Gothic", sans-serif
 .chat-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
 #chat-skip { min-height: 46px; border-style: dashed; border-radius: 23px; }
 #chat-next { min-height: 54px; border-radius: 27px; background: var(--pink); font-size: 19px; }
+
+/* 削除ボタンと、押せる吹き出し */
+.save-dialog .delete { color: #c4145a; }
+.walk-popup button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }

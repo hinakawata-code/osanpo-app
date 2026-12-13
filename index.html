@@ -43,6 +43,22 @@
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" stroke="#3d1e5c" stroke-width="2.5" stroke-linejoin="round"><path d="M4 5h22v15H13l-6 6v-6H4z" fill="#ff3d8b"/></svg>
   </button>
 
+  <!-- 保存したお散歩の編集・削除 -->
+  <dialog id="edit-dialog" class="save-dialog">
+    <form id="edit-form">
+      <h2>お散歩の編集</h2>
+      <label>タイトル
+        <input id="edit-title" maxlength="30">
+      </label>
+      <label>日付
+        <input id="edit-date" type="date" required>
+      </label>
+      <button class="save">保存する</button>
+      <button type="button" id="delete-button" class="delete">このお散歩を削除</button>
+      <button type="button" id="edit-back">もどる</button>
+    </form>
+  </dialog>
+
   <!-- おさんぽ相談の画面 -->
   <section id="chat-screen" class="chat-screen" hidden>
     <div class="chat-top">

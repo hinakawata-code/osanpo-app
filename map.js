@@ -126,15 +126,67 @@ function showWalk(walk) {
   const saved = L.polyline(walk.points, { color: "#ff3d8b", weight: 8 }).addTo(map);
   saved.on("click", (event) => {
     if (isDrawing) return;
-    const text = document.createElement("div");
+    const text = document.createElement("button"); // 押すと編集画面が開く
+    text.type = "button";
     const name = document.createElement("strong");
     name.textContent = walk.title; // 文字としてそのまま表示
     const day = document.createElement("span");
     day.textContent = walk.date;
     text.append(name, day);
+    text.addEventListener("click", () => openEdit(walk, saved));
     L.popup({ className: "walk-popup" }).setLatLng(event.latlng).setContent(text).openOn(map);
   });
 }
+
+// ===== 編集と削除 =====
+const editDialog = document.getElementById("edit-dialog");
+const editTitle = document.getElementById("edit-title");
+const editDate = document.getElementById("edit-date");
+let editing = null; // いま編集しているお散歩と、その線
+
+function openEdit(walk, savedLine) {
+  editing = { walk: walk, line: savedLine };
+  editTitle.value = walk.title;
+  editDate.value = walk.date;
+  map.closePopup();
+  editDialog.showModal();
+}
+
+// 保存データを作り直して書き込む。失敗したら false を返す
+function updateWalks(change) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(change(loadWalks())));
+    return true;
+  } catch (error) {
+    alert("保存できませんでした");
+    return false;
+  }
+}
+
+document.getElementById("edit-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const title = editTitle.value.trim() || "お散歩";
+  const date = editDate.value;
+  const ok = updateWalks((walks) =>
+    walks.map((w) => (w.id === editing.walk.id ? { ...w, title: title, date: date } : w))
+  );
+  if (!ok) return;
+  editing.walk.title = title;
+  editing.walk.date = date;
+  editDialog.close();
+});
+
+document.getElementById("delete-button").addEventListener("click", () => {
+  if (!confirm("「" + editing.walk.title + "」を削除しますか？元に戻せません")) return;
+  const ok = updateWalks((walks) => walks.filter((w) => w.id !== editing.walk.id));
+  if (!ok) return;
+  editing.line.remove();
+  editDialog.close();
+});
+
+document.getElementById("edit-back").addEventListener("click", () => {
+  editDialog.close();
+});
 
 // アプリを開いたときに、保存したルートを全部表示する
 try {
