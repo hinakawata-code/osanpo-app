@@ -39,7 +39,30 @@
     </form>
   </dialog>
 
+  <button id="chat-button" class="chat-button" aria-label="おさんぽ相談を開く">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" stroke="#3d1e5c" stroke-width="2.5" stroke-linejoin="round"><path d="M4 5h22v15H13l-6 6v-6H4z" fill="#ff3d8b"/></svg>
+  </button>
+
+  <!-- おさんぽ相談の画面 -->
+  <section id="chat-screen" class="chat-screen" hidden>
+    <div class="chat-top">
+      <button id="chat-back" aria-label="もどる">←</button>
+      <span id="chat-step"></span>
+    </div>
+    <div class="chat-ask">
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="#3D1E5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="30" r="22" fill="#5FD4F4"/><path d="M28 8V3"/><circle cx="20" cy="28" r="2" fill="#3D1E5C"/><circle cx="36" cy="28" r="2" fill="#3D1E5C"/><path d="M20 38q8 7 16 0"/></svg>
+      <h2 id="chat-question"></h2>
+    </div>
+    <p id="chat-hint">いくつ選んでもOK</p>
+    <div id="chat-body"></div>
+    <div class="chat-bottom">
+      <button id="chat-skip">選ばない（おまかせ）</button>
+      <button id="chat-next">次へ</button>
+    </div>
+  </section>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="map.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>

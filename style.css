@@ -143,3 +143,51 @@ html, body { margin: 0; height: 100%; font-family: "Zen Maru Gothic", sans-serif
   margin: 0;
   text-align: center;
 }
+
+/* おさんぽ相談 */
+.chat-button {
+  position: fixed;
+  z-index: 1001;
+  top: calc(92px + env(safe-area-inset-top));
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--purple);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 5px 0 var(--purple);
+}
+.chat-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  background: #fff3b8;
+  color: var(--purple);
+}
+.chat-screen > * { flex-shrink: 0; }
+.chat-screen button { border: 3px solid var(--purple); background: white; color: var(--purple); font: inherit; }
+.chat-top { display: flex; justify-content: space-between; align-items: center; }
+.chat-top button { width: 44px; height: 44px; border-radius: 22px; font-size: 20px; }
+.chat-ask { display: flex; gap: 8px; align-items: center; }
+.chat-ask h2 { flex: 1; margin: 0; padding: 14px; font-size: 17px; background: white; border: 3px solid var(--purple); border-radius: 4px 22px 22px 22px; }
+#chat-hint { margin: 0; text-align: center; font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.choices .choice { display: flex; align-items: center; border-radius: 22px; font-size: 14px; }
+.grid .choice { min-height: 120px; flex-direction: column; justify-content: center; gap: 6px; }
+.list .choice { min-height: 74px; flex-direction: row-reverse; justify-content: space-between; padding: 0 20px; }
+.choices .choice[aria-pressed="true"] { border: 5px solid var(--pink); background: #ffe3ef; }
+.map .map { display: block; width: 100%; height: auto; }
+.map .map > :not(.area) { pointer-events: none; }
+.map .area { cursor: pointer; }
+.map .area[aria-pressed="true"] { stroke: var(--pink); stroke-width: 7; }
+.result { white-space: pre-line; padding: 20px; background: white; border: 3px solid var(--purple); border-radius: 22px; line-height: 2; }
+.chat-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+#chat-skip { min-height: 46px; border-style: dashed; border-radius: 23px; }
+#chat-next { min-height: 54px; border-radius: 27px; background: var(--pink); font-size: 19px; }
