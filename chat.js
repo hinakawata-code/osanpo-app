@@ -81,17 +81,109 @@ function showQuestion() {
   });
 }
 
-// 最後の画面（コース提案はこれから作ります）
-function showResult() {
+// ===== コースの提案 =====
+const PIN = `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" stroke="#3d1e5c" stroke-width="2"><path d="M18 33S7 22 7 14a11 11 0 0122 0c0 8-11 19-11 19z" fill="#5fd4f4"/><circle cx="18" cy="14" r="4" fill="#fff"/></svg>`;
+
+// 1つのコースに点数を付ける
+function judge(course) {
+  const [scenes, times, areas] = answers.map((set) => [...set]);
+  const order = QUESTIONS[1].choices.map((c) => c.label);
+  const missed = []; // 合わなかった条件
+  let score = 0;
+  let hits = 0;
+
+  scenes.forEach((s) => {
+    if (course.scenes.includes(s)) { score += 3; hits += 1; }
+    else missed.push(s);
+  });
+  if (times.length) {
+    if (times.includes(course.time)) { score += 3; hits += 1; }
+    else {
+      const near = times.some((t) => Math.abs(order.indexOf(t) - order.indexOf(course.time)) === 1);
+      if (near) score += 1;
+      missed.push(...times);
+    }
+  }
+  if (areas.length) {
+    if (areas.some((a) => course.areas.includes(a))) { score += 3; hits += 1; }
+    else missed.push(...areas);
+  }
+
+  let note = "条件にぴったり！";
+  if (missed.length) {
+    note = hits ? "「" + missed.join("」「") + "」以外はぴったり" : "条件に近いコースだよ";
+  }
+  if (!scenes.length && !times.length && !areas.length) note = "おまかせで選んだよ";
+  return { course: course, score: score, note: note, random: Math.random() };
+}
+
+// 文字を入れた部品を作る
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function makeTag(label, art) {
+  const selected = answers.some((set) => set.has(label));
+  const item = make("div", "tag" + (selected ? " hit" : ""));
+  const icon = make("span", "tag-icon");
+  icon.innerHTML = art; // このファイルに書いたイラストだけ
+  item.append(icon, make("span", "", label));
+  return item;
+}
+
+// mainIndex 番目の候補を大きく表示する
+function drawResult(list, mainIndex) {
+  chatBody.innerHTML = "";
+  const { course, note } = list[mainIndex];
+  const main = make("div", "course main");
+  main.append(make("h3", "", course.name));
+  if (course.route) main.append(make("div", "", course.route));
+  main.append(make("div", "", course.time + "・" + course.areas.join("、")));
+  main.append(make("div", "note", note));
+  chatBody.append(main, make("div", "", "ほかの候補（押すと切り替え）"));
+
+  list.forEach((item, i) => {
+    if (i === mainIndex) return;
+    const button = make("button", "course");
+    button.append(
+      make("div", "", item.course.name),
+      make("div", "", item.course.time + "・" + item.course.areas.join("、")),
+      make("div", "note", item.note)
+    );
+    button.addEventListener("click", () => drawResult(list, i));
+    chatBody.append(button);
+  });
+
+  const art = (q, label) => QUESTIONS[q].choices.find((c) => c.label === label).art;
+  const tags = make("div", "tags");
+  course.scenes.forEach((s) => tags.append(makeTag(s, art(0, s))));
+  tags.append(makeTag(course.time, art(1, course.time)));
+  course.areas.forEach((a) => tags.append(makeTag(a, PIN)));
+  chatBody.append(tags);
+}
+
+async function showResult() {
   chatStep.textContent = "完了";
-  chatQuestion.textContent = "ありがとう！コースの提案は準備中だよ";
+  chatQuestion.textContent = "こんなお散歩はどう？";
   chatHint.hidden = true;
   chatSkip.hidden = true;
   chatNext.textContent = "地図にもどる";
   chatBody.className = "result";
-  chatBody.textContent = answers
-    .map((set, i) => "Q" + (i + 1) + "：" + ([...set].join("、") || "おまかせ"))
-    .join("\n");
+  chatBody.textContent = "さがしているよ…";
+  try {
+    const response = await fetch("courses.json");
+    const courses = await response.json();
+    // 点数の高い順に3件（同じ点ならランダム）
+    const best = courses.map(judge)
+      .sort((a, b) => b.score - a.score || a.random - b.random)
+      .slice(0, 3);
+    if (step >= QUESTIONS.length) drawResult(best, 0);
+  } catch (error) {
+    chatBody.textContent = "コースを読み込めませんでした";
+  }
 }
 
 function goNext() {
