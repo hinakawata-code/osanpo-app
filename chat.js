@@ -134,15 +134,21 @@ function makeTag(label, art) {
   return item;
 }
 
-// mainIndex 番目の候補を大きく表示する
+let details = {}; // くわしい情報（details.json）
+let backTo = null; // 「もどる」で戻る先
+
+// 候補の一覧（いちばん上は大きく表示）
 function drawResult(list, mainIndex) {
+  backTo = null;
+  chatBody.className = "result";
   chatBody.innerHTML = "";
   const { course, note } = list[mainIndex];
-  const main = make("div", "course main");
+  const main = make("button", "course main");
   main.append(make("h3", "", course.name));
-  if (course.route) main.append(make("div", "", course.route));
   main.append(make("div", "", course.time + "・" + course.areas.join("、")));
   main.append(make("div", "note", note));
+  main.append(make("div", "more", "くわしく見る ›"));
+  main.addEventListener("click", () => showDetail(list, mainIndex));
   chatBody.append(main, make("div", "", "ほかの候補（押すと切り替え）"));
 
   list.forEach((item, i) => {
@@ -165,6 +171,33 @@ function drawResult(list, mainIndex) {
   chatBody.append(tags);
 }
 
+// 1つのコースのくわしい画面（ルートと見どころ）
+function showDetail(list, index) {
+  const course = list[index].course;
+  const info = details[course.name];
+  chatStep.textContent = "くわしく";
+  chatBody.className = "detail";
+  chatBody.innerHTML = "";
+
+  const head = make("div", "card");
+  head.append(make("h3", "", course.name), make("div", "", course.time + "・" + course.areas.join("、")));
+  chatBody.append(head);
+
+  if (info) {
+    const route = make("div", "card");
+    info.route.forEach(([name, walk], i) => {
+      const stop = make("div", "stop");
+      stop.append(make("span", "num", String(i + 1)), make("span", "", name));
+      route.append(stop);
+      if (walk) route.append(make("div", "walk", "徒歩" + walk + "分"));
+    });
+    chatBody.append(route, make("div", "card text", info.text));
+  } else {
+    chatBody.append(make("div", "card text", "くわしい情報は準備中です"));
+  }
+  backTo = () => drawResult(list, index);
+}
+
 async function showResult() {
   chatStep.textContent = "完了";
   chatQuestion.textContent = "こんなお散歩はどう？";
@@ -176,6 +209,7 @@ async function showResult() {
   try {
     const response = await fetch("courses.json");
     const courses = await response.json();
+    details = await fetch("details.json").then((r) => r.json()).catch(() => ({}));
     // 点数の高い順に3件（同じ点ならランダム）
     const best = courses.map(judge)
       .sort((a, b) => b.score - a.score || a.random - b.random)
@@ -200,6 +234,7 @@ document.getElementById("chat-button").addEventListener("click", () => {
 });
 
 document.getElementById("chat-back").addEventListener("click", () => {
+  if (backTo) { const back = backTo; backTo = null; back(); return; }
   if (step === 0) {
     chatScreen.hidden = true;
     return;
