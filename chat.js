@@ -171,7 +171,7 @@ function drawResult(list, mainIndex) {
   chatBody.append(tags);
 }
 
-// 1つのコースのくわしい画面（ルートと見どころ）
+// 1つのコースのくわしい画面（キャッチコピー・ルート・本文・わくわくポイント・おすすめ）
 function showDetail(list, index) {
   const course = list[index].course;
   const info = details[course.name];
@@ -179,12 +179,16 @@ function showDetail(list, index) {
   chatBody.className = "detail";
   chatBody.innerHTML = "";
 
-  const head = make("div", "card");
-  head.append(make("h3", "", course.name), make("div", "", course.time + "・" + course.areas.join("、")));
+  const head = make("div", "card main");
+  head.append(make("div", "small", course.name), make("div", "small", course.time + "・" + course.areas.join("、")));
+  if (info) head.append(make("div", "catch", info.catch));
   chatBody.append(head);
 
-  if (info) {
+  if (!info) {
+    chatBody.append(make("div", "card text", "くわしい情報は準備中です"));
+  } else {
     const route = make("div", "card");
+    route.append(make("div", "title", "ルート"));
     info.route.forEach(([name, walk], i) => {
       const stop = make("div", "stop");
       stop.append(make("span", "num", String(i + 1)), make("span", "", name));
@@ -192,8 +196,19 @@ function showDetail(list, index) {
       if (walk) route.append(make("div", "walk", "徒歩" + walk + "分"));
     });
     chatBody.append(route, make("div", "card text", info.text));
-  } else {
-    chatBody.append(make("div", "card text", "くわしい情報は準備中です"));
+
+    const points = make("div", "card");
+    points.append(make("div", "title", "わくわくポイント"));
+    const pills = make("div", "pills");
+    info.points.forEach((p) => pills.append(make("div", "pill", p)));
+    points.append(pills);
+
+    const people = make("div", "card");
+    people.append(make("div", "title", "こんな人におすすめ"));
+    const tags = make("div", "pills row");
+    info.people.forEach((p) => tags.append(make("span", "tag-chip", p)));
+    people.append(tags);
+    chatBody.append(points, people);
   }
   backTo = () => drawResult(list, index);
 }
