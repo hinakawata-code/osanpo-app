@@ -171,39 +171,45 @@ function drawResult(list, mainIndex) {
   chatBody.append(tags);
 }
 
-// 1つのコースのくわしい画面（キャッチコピー・ルート・本文・わくわくポイント・おすすめ）
+// 1つのコースのくわしい画面（キャッチ → わくわくポイント → ルート → 見どころ）
 function showDetail(list, index) {
   const course = list[index].course;
   const info = details[course.name];
-  chatStep.textContent = ""; // くわしく画面では右上の表示を消す
+  chatStep.textContent = "";
   chatBody.className = "detail";
   chatBody.innerHTML = "";
 
   const head = make("div", "card main");
-  head.append(make("div", "small", course.name), make("div", "small", course.time + "・" + course.areas.join("、")));
+  head.append(make("div", "small", course.name));
   if (info) head.append(make("div", "catch", info.catch));
   chatBody.append(head);
 
   if (!info) {
     chatBody.append(make("div", "card text", "くわしい情報は準備中です"));
   } else {
-    const route = make("div", "card");
-    route.append(make("div", "title", "ルート"));
-    info.route.forEach(([name, walk], i) => {
-      const stop = make("div", "stop");
-      stop.append(make("span", "num", String(i + 1)), make("span", "", name));
-      route.append(stop);
-      if (walk) route.append(make("div", "walk", "徒歩" + walk + "分"));
-    });
-    chatBody.append(route, make("div", "card text", info.text));
-
     const points = make("div", "card");
     points.append(make("div", "title", "わくわくポイント"));
     const pills = make("div", "pills");
     info.points.forEach((p) => pills.append(make("div", "pill", p)));
     points.append(pills);
 
-    chatBody.append(points);
+    const route = make("div", "card");
+    route.append(make("div", "title big", "ルート"));
+    info.route.forEach(([name, walk], i) => {
+      const stop = make("div", "stop");
+      stop.append(make("span", "num", String(i + 1)), make("span", "", name));
+      route.append(stop);
+      if (walk) route.append(make("div", "walk", "徒歩" + walk + "分"));
+    });
+
+    const text = make("div", "card text");
+    text.append(make("div", "title", "見どころ"), info.text);
+    const people = make("div", "card people-card");
+    people.append(make("div", "title", "こんな人におすすめ"));
+    const chips = make("div", "people");
+    info.people.forEach((p) => chips.append(make("span", "chip", p)));
+    people.append(chips);
+    chatBody.append(points, route, text, people);
   }
   backTo = () => {
     chatStep.textContent = "完了";
