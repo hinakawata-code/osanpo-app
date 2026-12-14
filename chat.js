@@ -188,13 +188,13 @@ function showDetail(list, index) {
     chatBody.append(make("div", "card text", "くわしい情報は準備中です"));
   } else {
     const points = make("div", "card");
-    points.append(make("div", "title", "わくわくポイント"));
+    points.append(make("div", "section-title", "わくわくポイント"));
     const pills = make("div", "pills");
     info.points.forEach((p) => pills.append(make("div", "pill", p)));
     points.append(pills);
 
     const route = make("div", "card");
-    route.append(make("div", "title big", "ルート"));
+    route.append(make("div", "section-title big", "ルート"));
     info.route.forEach(([name, walk], i) => {
       const stop = make("div", "stop");
       stop.append(make("span", "num", String(i + 1)), make("span", "", name));
@@ -203,9 +203,9 @@ function showDetail(list, index) {
     });
 
     const text = make("div", "card text");
-    text.append(make("div", "title", "見どころ"), info.text);
+    text.append(make("div", "section-title", "見どころ"), info.text);
     const people = make("div", "card people-card");
-    people.append(make("div", "title", "こんな人におすすめ"));
+    people.append(make("div", "section-title", "こんな人におすすめ"));
     const chips = make("div", "people");
     info.people.forEach((p) => chips.append(make("span", "chip", p)));
     people.append(chips);
