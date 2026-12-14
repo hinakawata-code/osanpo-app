@@ -175,7 +175,7 @@ function drawResult(list, mainIndex) {
 function showDetail(list, index) {
   const course = list[index].course;
   const info = details[course.name];
-  chatStep.textContent = "くわしく";
+  chatStep.textContent = ""; // くわしく画面では右上の表示を消す
   chatBody.className = "detail";
   chatBody.innerHTML = "";
 
@@ -203,14 +203,12 @@ function showDetail(list, index) {
     info.points.forEach((p) => pills.append(make("div", "pill", p)));
     points.append(pills);
 
-    const people = make("div", "card");
-    people.append(make("div", "title", "こんな人におすすめ"));
-    const tags = make("div", "pills row");
-    info.people.forEach((p) => tags.append(make("span", "tag-chip", p)));
-    people.append(tags);
-    chatBody.append(points, people);
+    chatBody.append(points);
   }
-  backTo = () => drawResult(list, index);
+  backTo = () => {
+    chatStep.textContent = "完了";
+    drawResult(list, index);
+  };
 }
 
 async function showResult() {

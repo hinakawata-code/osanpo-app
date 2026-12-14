@@ -231,3 +231,6 @@ html, body { margin: 0; height: 100%; font-family: "Zen Maru Gothic", sans-serif
 .detail .pill:nth-child(2) { background: #ddf5fd; }
 .detail .pill:nth-child(3) { background: #fff3b8; }
 .detail .tag-chip { padding: 4px 12px; border: 2px solid var(--purple); border-radius: 14px; background: #e2f7df; font-size: 13px; }
+
+/* 戻るボタンを上に固定（スクロールしても隠れないように） */
+.chat-top { position: sticky; top: calc(-16px - env(safe-area-inset-top)); z-index: 2; margin: calc(-16px - env(safe-area-inset-top)) -16px 0; padding: calc(16px + env(safe-area-inset-top)) 16px 8px; background: #fff3b8; }
