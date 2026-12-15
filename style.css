@@ -240,3 +240,8 @@ html, body { margin: 0; height: 100%; font-family: "Zen Maru Gothic", sans-serif
 .detail .people-card { position: static; }
 .detail .people { display: flex; flex-wrap: wrap; gap: 8px; }
 .detail .chip { display: inline-block; padding: 4px 12px; border: 2px solid var(--purple); border-radius: 14px; background: #e2f7df; font-size: 13px; }
+
+/* くわしい画面：Googleマップボタン */
+.maps-wrap { margin: 14px 4px 14px 0; }
+.maps-btn { display: block; text-align: center; background: #FFD400; color: #3D1E5C; border: 3px solid #3D1E5C; border-radius: 999px; box-shadow: 4px 4px 0 #3D1E5C; padding: 11px; font-weight: 700; font-size: 15px; text-decoration: none; }
+.maps-note { text-align: center; font-size: 11px; color: #3D1E5C; margin-top: 6px; }

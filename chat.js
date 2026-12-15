@@ -172,6 +172,28 @@ function drawResult(list, mainIndex) {
 }
 
 // 1つのコースのくわしい画面（キャッチ → わくわくポイント → ルート → 見どころ）
+// ルートをGoogleマップの経路で開く（APIキー不要）。経由地は3つまで（スマホのブラウザの上限）
+function mapsUrl(route) {
+  const names = route.map(([name]) => name);
+  const enc = (s) => encodeURIComponent(s);
+  const origin = names[0];
+  const destination = names[names.length - 1];
+  const waypoints = names.slice(1, -1).slice(0, 3);
+  let url = "https://www.google.com/maps/dir/?api=1&origin=" + enc(origin) + "&destination=" + enc(destination) + "&travelmode=walking";
+  if (waypoints.length) url += "&waypoints=" + waypoints.map(enc).join("%7C");
+  return url;
+}
+
+function makeMapsButton(route) {
+  const wrap = make("div", "maps-wrap");
+  const link = make("a", "maps-btn", "Googleマップで道を見る");
+  link.href = mapsUrl(route);
+  link.target = "_blank";
+  link.rel = "noopener";
+  wrap.append(link, make("div", "maps-note", "Googleマップが開きます"));
+  return wrap;
+}
+
 function showDetail(list, index) {
   const course = list[index].course;
   const info = details[course.name];
@@ -209,7 +231,8 @@ function showDetail(list, index) {
     const chips = make("div", "people");
     info.people.forEach((p) => chips.append(make("span", "chip", p)));
     people.append(chips);
-    chatBody.append(points, route, text, people);
+    const mapBtn = makeMapsButton(info.route);
+    chatBody.append(points, route, mapBtn, text, people);
   }
   backTo = () => {
     chatStep.textContent = "完了";
