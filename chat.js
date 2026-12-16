@@ -240,6 +240,7 @@ function showDetail(list, index) {
 }
 
 async function showResult() {
+  chatStep.textContent = "";
   chatQuestion.textContent = "こんなお散歩はどう？";
   chatHint.hidden = true;
   chatSkip.hidden = true;
