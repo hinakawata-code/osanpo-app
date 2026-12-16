@@ -235,13 +235,11 @@ function showDetail(list, index) {
     chatBody.append(points, route, mapBtn, text, people);
   }
   backTo = () => {
-    chatStep.textContent = "完了";
     drawResult(list, index);
   };
 }
 
 async function showResult() {
-  chatStep.textContent = "完了";
   chatQuestion.textContent = "こんなお散歩はどう？";
   chatHint.hidden = true;
   chatSkip.hidden = true;
